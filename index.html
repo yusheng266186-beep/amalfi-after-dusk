@@ -170,7 +170,6 @@ button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 .footer{color:#eee9e4;background:var(--night-deep);border-top:1px solid #e4c7a32c}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:19px;padding:26px 0 30px;font-size:.79rem;line-height:1.6}
 .footer-title{color:#fff2e3}
-.footer-notes{color:#c7c6d4}
 .footer a:hover{color:var(--gold)}
 .enhanced .reveal{opacity:0;transform:translateY(23px);transition:transform .92s var(--ease),opacity .92s var(--ease)}
 .enhanced .reveal.is-visible,.enhanced .reveal:focus-within{opacity:1;transform:none}
@@ -227,7 +226,6 @@ button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
   .closing-inner{display:flex;flex-direction:column;align-items:stretch;gap:46px}
   .closing-copy{margin:15px 0 20px}
   .footer-inner{column-gap:19px;row-gap:9px}
-  .footer-notes{order:1;flex-basis:100%}
 }
 @media(max-width:430px){
   .tab-phase{display:none}
@@ -1215,7 +1213,6 @@ main section[id],#light-scenes{scroll-margin-top:calc(var(--nav-float) + var(--n
   box-shadow:none;
 }
 .footer-title{color:#3d3140}
-.footer-notes{color:#615561}
 .footer a:hover{color:#995a3f}
 .footer :focus-visible{outline-color:#995a3f}
 @media(max-width:900px){
@@ -2021,7 +2018,7 @@ main section[id],#light-scenes{scroll-margin-top:calc(var(--nav-float) + var(--n
 }
 .footer .footer-inner{
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) auto;
   gap:18px 29px;
   align-items:center;
   padding-block:clamp(26px,4vw,59px) clamp(29px,4.2vw,63px);
@@ -2043,10 +2040,6 @@ main section[id],#light-scenes{scroll-margin-top:calc(var(--nav-float) + var(--n
   font:560 .76rem/1.35 var(--sans);
   letter-spacing:.1em;
 }
-.footer .footer-notes{
-  justify-self:center;
-  color:#60535c;
-}
 .footer .footer-inner > .quiet-link{
   display:inline-grid;
   align-items:center;
@@ -2059,11 +2052,6 @@ main section[id],#light-scenes{scroll-margin-top:calc(var(--nav-float) + var(--n
   .footer .footer-inner{
     grid-template-columns:minmax(0,1fr) auto;
     row-gap:7px;
-  }
-  .footer .footer-notes{
-    grid-row:2;
-    grid-column:1/-1;
-    justify-self:start;
   }
 }
 
@@ -3280,10 +3268,10 @@ body{
 /* Shared control proportions for phones in either orientation. */
 @media(max-width:680px),(max-height:500px) and (orientation:landscape) and (any-pointer:coarse){
   :root{
-    --phone-text:clamp(.875rem,.824rem + .265vw,.96rem);
-    --phone-label:.79rem;
-    --phone-small:.74rem;
-    --phone-control:40px;
+    --phone-text:clamp(.86rem,.804rem + .265vw,.94rem);
+    --phone-label:.76rem;
+    --phone-small:.72rem;
+    --phone-control:38px;
     --nav-float:max(9px,calc(env(safe-area-inset-top,0px) + 6px));
     --nav-shell-height:46px;
   }
@@ -3297,7 +3285,7 @@ body{
   .site-nav .sunmark::after{top:12px;left:4px;right:4px}
   .site-nav .nav{justify-content:flex-end;gap:3px;font-size:var(--phone-label)}
   .site-nav .nav a{
-    min-width:40px;min-height:var(--phone-control);padding-inline:4px;
+    min-width:38px;min-height:var(--phone-control);padding-inline:4px;
     font-size:inherit;letter-spacing:.015em;
   }
   .site-nav .nav a::after{inset:5px 1px}
@@ -3333,8 +3321,8 @@ body{
 @media(max-width:680px){
   :root{
     --phone-gutter:max(clamp(16px,5.1vw,27px),calc(var(--safe-inline) + 8px));
-    --phone-title:clamp(1.72rem,7.45vw,2.4rem);
-    --phone-subtitle:clamp(1.24rem,5.2vw,1.7rem);
+    --phone-title:clamp(1.66rem,7.18vw,2.32rem);
+    --phone-subtitle:clamp(1.2rem,5vw,1.64rem);
     --phone-pad:clamp(11px,3.2vw,18px);
     --phone-section:clamp(25px,7vw,44px);
     --wrap:calc(100% - var(--phone-gutter) * 2);
@@ -3354,7 +3342,7 @@ body{
   .atmosphere-ready .daylight-folio{
     background:linear-gradient(180deg,#f6ece2aa,#f6eee2a7 57%,#f3e9e09e);
   }
-  .site-nav{width:fit-content;max-width:calc(100% - 2 * max(12px,calc(var(--safe-inline) + 6px)))}
+  .site-nav{width:calc(100% - 2 * max(var(--frame-gap),calc(var(--safe-inline) + 6px)));max-width:none}
   .site-nav .nav .nav-journey{display:inline-flex}
   .site-nav .nav .sound{width:38px;padding:0}
   .dock-atlas-long{display:none}
@@ -3365,11 +3353,11 @@ body{
     padding-top:calc(var(--nav-shell-height) + var(--nav-float) + 12px);
   }
   .hero-copy{padding-block:clamp(19px,5.5svh,45px) 24px}
-  .hero-title{font-size:clamp(4.55rem,19.6vw,7.75rem)}
-  .hero-title-zh{font-size:clamp(1.68rem,7vw,2.68rem);letter-spacing:.045em}
+  .hero-title{font-size:clamp(4.45rem,19.1vw,7.6rem)}
+  .hero-title-zh{font-size:clamp(1.63rem,6.85vw,2.61rem);letter-spacing:.045em}
   .hero-note{margin-block:10px 17px;font-size:var(--phone-text);letter-spacing:.04em;line-height:1.64}
   .hero .pill{
-    min-height:42px;padding-inline:14px;gap:9px;font-size:var(--phone-label);letter-spacing:.045em;
+    min-height:40px;padding-inline:13px;gap:8px;font-size:var(--phone-label);letter-spacing:.045em;
   }
   .hero-bottom{
     grid-template-columns:minmax(0,1fr) auto;min-height:72px;
@@ -3419,15 +3407,15 @@ body{
   .journey-intro{margin-bottom:19px}
   .journey-intro .intro-copy{margin-top:10px}
   .scene-tablist{padding:3px}
-  .scene-tab{min-height:47px;gap:2px;padding-block:5px 7px}
-  .scene-tab .tab-time{font-size:1.13rem}
+  .scene-tab{min-height:45px;gap:2px;padding-block:4px 6px}
+  .scene-tab .tab-time{font-size:1.09rem}
   .scene-tab .tab-label{font-size:var(--phone-label)}
   .scene-tab::after{bottom:4px}
   .scene-card .scene-details{padding:15px var(--phone-pad) 10px;gap:9px}
   .scene-picture{aspect-ratio:1.57}
   .scene-text{margin-top:10px}
-  .scene-name{font-size:clamp(2.75rem,10.8vw,4.6rem)}
-  .scene-name-zh{margin-top:4px;font-size:1.25rem}
+  .scene-name{font-size:clamp(2.68rem,10.55vw,4.5rem)}
+  .scene-name-zh{margin-top:4px;font-size:1.21rem}
   .scene-details .scene-kicker{margin-bottom:6px;font-size:var(--phone-small)}
   .scene-controls .play{min-height:var(--phone-control);gap:7px;font-size:var(--phone-label)}
   .scene-controls .play-disc{width:30px;height:30px;flex-basis:30px}
@@ -3508,7 +3496,7 @@ body{
   .magazine-editorial > #planner{padding-bottom:clamp(27px,7.8vw,52px)}
   .coast-planner-head{gap:8px;margin-bottom:14px}
   .coast-planner-tabs{gap:4px;padding:4px;margin-bottom:8px}
-  .coast-planner-tabs button{min-height:45px;padding-block:4px;font-size:var(--phone-label)}
+  .coast-planner-tabs button{min-height:43px;padding-block:4px;font-size:var(--phone-label)}
   .coast-planner-margin{padding:11px var(--phone-pad)}
   .coast-planner-days span{font-size:3.02rem}
   .coast-planner-margin h3{font-size:1.14rem}
@@ -3620,7 +3608,7 @@ body{
     --landscape-gutter:max(18px,calc(var(--safe-inline) + 10px));
     --wrap:min(88%,calc(100% - var(--landscape-gutter) * 2));
   }
-  .site-nav{width:min(41rem,calc(100% - 2 * max(12px,calc(var(--safe-inline) + 6px))))}
+  .site-nav{width:calc(100% - 2 * max(var(--frame-gap),calc(var(--safe-inline) + 6px)));max-width:none}
   .hero{
     min-height:calc(100svh - var(--frame-gap) * 2);
     padding-block-start:calc(var(--nav-float) + var(--nav-shell-height) - var(--frame-gap) + 8px);
@@ -3633,7 +3621,7 @@ body{
   .hero-title{font-size:clamp(3.55rem,15svh,4.7rem)}
   .hero-title-zh{font-size:clamp(1.52rem,5.8svh,1.97rem)}
   .hero-note{margin-block:7px 10px;font-size:.9rem;line-height:1.5}
-  .hero .pill{min-height:42px;font-size:var(--phone-label)}
+  .hero .pill{min-height:40px;font-size:var(--phone-label)}
   .hero-bottom{min-height:52px}
   .evening-folio > section > .wrap,.footer .wrap{max-width:calc(100vw - var(--landscape-gutter) * 2)}
   .footer{margin-block-end:max(var(--frame-gap),env(safe-area-inset-bottom,0px))}
@@ -3969,6 +3957,120 @@ body{
   .coast-daily__header > p{margin:7px 0 0;max-width:17ch}
   .coast-daily__strip{--daily-frame:clamp(146px,15.9vw,220px)}
 }
+</style>
+<style data-theme="responsive-controls">
+.coast-select{
+  display:inline-grid;min-width:0;vertical-align:middle;
+}
+.route-sheet .coast-select__trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 9px 0 11px;white-space:nowrap;line-height:1.2;font-weight:500;
+}
+.coast-select__trigger::after{
+  content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;
+  border-radius:1px;transform:translateY(-2px) rotate(45deg);
+  transition:transform var(--motion-touch) var(--ease);
+}
+.coast-select__trigger[aria-expanded="true"]{
+  background:#efeaef;border-color:#827589;
+}
+.coast-select__trigger[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.coast-select-menu{
+  position:fixed;z-index:24;inset:var(--menu-top) auto auto;
+  left:clamp(calc(var(--safe-inline) + 8px),var(--menu-left),calc(100dvw - var(--safe-inline) - 8px - var(--menu-width)));
+  width:var(--menu-width);
+  padding:4px;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #b7a6b4;border-radius:var(--radius-sm);
+  background:linear-gradient(145deg,#fcf4eb,#ebe5ef);color:#4c3f50;
+  box-shadow:0 10px 26px #41364b23;
+  transform-origin:var(--menu-origin,top) center;
+  animation:coast-menu-in 190ms var(--ease) both;
+}
+.coast-select-menu button{
+  width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;
+  gap:6px;padding:4px 9px;background:transparent;border:0;border-radius:var(--radius-xs);
+  color:inherit;text-align:start;font:500 .84rem/1.2 var(--sans);white-space:nowrap;
+  transition:background var(--motion-touch) var(--ease);
+}
+.coast-select-menu button[aria-selected="true"]{background:#dfd7e6;color:#523d5c}
+.coast-select-menu button[aria-selected="true"]::after{
+  content:"";width:9px;height:5px;margin-inline-end:2px;border:solid currentColor;border-width:0 0 1px 1px;
+  border-radius:1px;transform:translateY(-1px) rotate(-45deg);
+}
+.coast-select-menu button:focus-visible{outline:1px solid #7d6784;outline-offset:-2px}
+.coast-select-menu button:active{background:#d9cde0}
+@media(hover:hover){.coast-select-menu button:hover{background:#e5dce9}}
+@keyframes coast-menu-in{
+  from{opacity:.35;transform:translateY(var(--menu-motion,-4px)) scale(.98)}
+  to{opacity:1;transform:none}
+}
+
+@media(max-width:680px),(max-height:500px) and (orientation:landscape) and (any-pointer:coarse){
+  :root{-webkit-tap-highlight-color:transparent}
+  :is(a,button,summary,input,label,[tabindex]):active{box-shadow:none}
+  .photo-trigger:focus-visible,.coast-atlas-pin:focus-visible,
+  .route-sheet .route-slip__picture .photo-trigger:focus-visible{box-shadow:none}
+  .shore-walk:focus-within{box-shadow:none}
+  .route-sheet .coast-select__trigger{gap:6px;padding-inline:8px}
+  .coast-select-menu button{min-height:var(--phone-control);font-size:var(--phone-label)}
+  .scene-gallery{transition-property:opacity,display,overlay}
+  .scene-gallery-tools{gap:5px}
+  .scene-gallery-tools button{padding-inline:9px}
+  .scene-gallery-tools .scene-gallery-close{min-width:var(--phone-control);padding:0}
+  .scene-gallery-resolution,.scene-gallery-hint{font-size:var(--phone-small)}
+}
+@media(any-pointer:coarse){
+  :root{-webkit-tap-highlight-color:transparent}
+  .shore-walk:hover{box-shadow:none}
+}
+
+.scene-gallery[data-view="original"]{
+  --original-inline:max(7px,calc(var(--safe-inline) + 6px));
+  --original-block:max(7px,calc(var(--safe-block) + 6px));
+  position:fixed;inset:50dvh auto auto 50dvw;margin:0;
+  width:calc(100dvw - var(--original-inline) * 2);
+  height:calc(100dvh - var(--original-block) * 2);
+  max-width:none;max-height:none;overflow:hidden;border-radius:var(--radius-md);
+  transform:translate(-50%,-50%);animation:none;
+}
+@media(orientation:portrait){
+  .scene-gallery[data-view="original"]{
+    width:calc(100dvh - var(--original-block) * 2);
+    height:calc(100dvw - var(--original-inline) * 2);
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+}
+.scene-gallery[data-view="original"]::backdrop{background:#0b1020f0}
+.scene-gallery[data-view="original"] .scene-gallery-inner{
+  height:100%;min-height:0;display:flex;flex-direction:column;gap:5px;padding:7px 9px;
+  background:radial-gradient(ellipse at 86% 0%,#42374d90,transparent 51%),#1d273d;
+}
+.scene-gallery[data-view="original"] .scene-gallery-heading{
+  flex:none;flex-wrap:nowrap;min-height:36px;gap:5px 8px;padding:0 2px;
+}
+.scene-gallery[data-view="original"] .scene-gallery-heading h2{
+  min-width:0;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.scene-gallery[data-view="original"] .scene-gallery-figure{
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:3px;
+}
+.scene-gallery[data-view="original"] .scene-gallery-frame{
+  position:relative;flex:1;min-height:0;max-height:none;border-radius:var(--radius-sm);touch-action:none;
+  background:#121a2c;
+}
+.scene-gallery[data-view="original"][data-scale="fit"] .scene-gallery-frame img{
+  position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;
+}
+.scene-gallery[data-view="original"] .scene-gallery-caption{
+  flex:none;gap:3px 8px;min-height:18px;padding:1px 3px;line-height:1.35;
+}
+.scene-gallery[data-view="original"] .scene-gallery-caption strong{font-size:.82rem;line-height:1.35}
+.scene-gallery[data-view="original"] .scene-gallery-location{font-size:.94rem}
+.scene-gallery[data-view="original"] .scene-gallery-hint{flex-basis:auto;margin-inline-start:3px}
+.scene-gallery[data-view="original"] .scene-gallery-footer{flex:none;padding:4px 2px 0}
+.scene-gallery[data-view="original"] .shore-control{min-height:36px;padding-inline:9px}
+.scene-gallery[data-view="original"] .scene-gallery-close{min-width:36px;padding:0}
+.scene-gallery-detail[aria-pressed="true"]{background:#f5d3b424;border-color:#f8d6ae}
 </style>
 </head>
 <body>
@@ -4635,9 +4737,9 @@ body{
         <li class="route-sheet__item" data-route-row="0" hidden>
           <span class="route-sheet__position" aria-hidden="true"></span>
           <span class="route-sheet__place"><strong>普莱亚诺</strong><i lang="it">Praiano</i></span>
-          <label class="route-sheet__duration"><span class="sr-only">普莱亚诺停留时长</span><select>
+          <div class="route-sheet__duration"><span class="sr-only">普莱亚诺停留时长</span><select aria-label="普莱亚诺停留时长">
             <option value="15">15 分钟</option><option value="45" selected>45 分钟</option><option value="90">90 分钟</option>
-          </select></label>
+          </select></div>
           <span class="route-sheet__moves">
             <button type="button" data-route-move="-1" aria-label="将普莱亚诺上移"><span aria-hidden="true">↑</span></button>
             <button type="button" data-route-move="1" aria-label="将普莱亚诺下移"><span aria-hidden="true">↓</span></button>
@@ -4646,9 +4748,9 @@ body{
         <li class="route-sheet__item" data-route-row="1" hidden>
           <span class="route-sheet__position" aria-hidden="true"></span>
           <span class="route-sheet__place"><strong>波西塔诺</strong><i lang="it">Positano</i></span>
-          <label class="route-sheet__duration"><span class="sr-only">波西塔诺停留时长</span><select>
+          <div class="route-sheet__duration"><span class="sr-only">波西塔诺停留时长</span><select aria-label="波西塔诺停留时长">
             <option value="15">15 分钟</option><option value="45" selected>45 分钟</option><option value="90">90 分钟</option>
-          </select></label>
+          </select></div>
           <span class="route-sheet__moves">
             <button type="button" data-route-move="-1" aria-label="将波西塔诺上移"><span aria-hidden="true">↑</span></button>
             <button type="button" data-route-move="1" aria-label="将波西塔诺下移"><span aria-hidden="true">↓</span></button>
@@ -4657,9 +4759,9 @@ body{
         <li class="route-sheet__item" data-route-row="2" hidden>
           <span class="route-sheet__position" aria-hidden="true"></span>
           <span class="route-sheet__place"><strong>拉韦洛</strong><i lang="it">Ravello</i></span>
-          <label class="route-sheet__duration"><span class="sr-only">拉韦洛停留时长</span><select>
+          <div class="route-sheet__duration"><span class="sr-only">拉韦洛停留时长</span><select aria-label="拉韦洛停留时长">
             <option value="15">15 分钟</option><option value="45" selected>45 分钟</option><option value="90">90 分钟</option>
-          </select></label>
+          </select></div>
           <span class="route-sheet__moves">
             <button type="button" data-route-move="-1" aria-label="将拉韦洛上移"><span aria-hidden="true">↑</span></button>
             <button type="button" data-route-move="1" aria-label="将拉韦洛下移"><span aria-hidden="true">↓</span></button>
@@ -4685,7 +4787,7 @@ body{
             <ol class="route-slip__stops" aria-label="路单停留顺序"></ol>
             <p class="route-slip__sum"><strong></strong><small>交通另计</small></p>
           </div>
-          <label class="route-slip__cover" hidden><span>封面照片</span><select></select></label>
+          <div class="route-slip__cover" hidden><span>封面照片</span><select aria-label="封面照片"></select></div>
         </article>
         <p class="route-slip__status" role="status"></p>
       </section>
@@ -5008,6 +5110,7 @@ body{
       <h2 id="scene-gallery-title">原图</h2>
       <div class="scene-gallery-tools">
         <button class="shore-control scene-gallery-zoom" type="button" aria-pressed="false"><span>原尺寸</span></button>
+        <button class="shore-control scene-gallery-detail" type="button" aria-pressed="false" aria-label="按原尺寸查看" hidden>1:1</button>
         <button class="shore-control scene-gallery-close" type="button" aria-label="关闭大图" autofocus><span class="scene-gallery-cross" aria-hidden="true"></span></button>
       </div>
     </header>
@@ -5030,7 +5133,6 @@ body{
 <footer class="footer">
   <div class="wrap footer-inner">
     <span class="footer-title"><span class="footer-signature" lang="it">Riva</span><span class="footer-imprint">海岸手记</span></span>
-    <span class="footer-notes">影像含 AI 创作</span>
     <a class="quiet-link" href="#top">回到封面</a>
   </div>
 </footer>
@@ -5474,6 +5576,10 @@ async function rivaSavePng(canvas, filename) {
     const galleryCounter = gallery.querySelector(".scene-gallery-counter");
     const galleryFooter = gallery.querySelector(".scene-gallery-footer");
     const galleryZoom = gallery.querySelector(".scene-gallery-zoom");
+    const galleryDetail = gallery.querySelector(".scene-gallery-detail");
+    const galleryInner = gallery.querySelector(".scene-gallery-inner");
+    const phoneGallery = matchMedia("(max-width:680px), (max-height:500px) and (orientation:landscape) and (any-pointer:coarse)");
+    const portraitGallery = matchMedia("(orientation:portrait)");
     const zoomHint = gallery.querySelector(".scene-gallery-hint");
     const sceneImages = photos.map((image, index) => ({
       image, name: panels[index].querySelector(".scene-name-zh").textContent,
@@ -5498,6 +5604,7 @@ async function rivaSavePng(canvas, filename) {
     let readingPosition;
     let galleryFollowsScene = false;
     let galleryMotion;
+    let galleryViewMotion;
     let galleryGesture;
     let panGesture;
     let backdropPress = false;
@@ -5510,14 +5617,44 @@ async function rivaSavePng(canvas, filename) {
       galleryFrame.toggleAttribute("data-pannable", pannable);
     }
 
+    function syncGalleryTools(original) {
+      const immersive = gallery.dataset.view === "original";
+      galleryZoom.setAttribute("aria-pressed", String(phoneGallery.matches ? immersive : original));
+      galleryZoom.lastElementChild.textContent = phoneGallery.matches
+        ? (immersive ? "返回预览" : "原图")
+        : (original ? "适应屏幕" : "原尺寸");
+      galleryDetail.hidden = !immersive;
+      galleryDetail.setAttribute("aria-pressed", String(original));
+      galleryDetail.setAttribute("aria-label", original ? "适应屏幕" : "按原尺寸查看");
+      galleryDetail.textContent = original ? "适应" : "1:1";
+    }
+
     function setOriginalSize(original) {
       gallery.dataset.scale = original ? "original" : "fit";
-      galleryZoom.setAttribute("aria-pressed", String(original));
-      galleryZoom.lastElementChild.textContent = original ? "适应屏幕" : "原尺寸";
+      syncGalleryTools(original);
       galleryFrame.tabIndex = original ? 0 : -1;
       galleryFrame.scrollLeft = original ? (galleryFrame.scrollWidth - galleryFrame.clientWidth) / 2 : 0;
       galleryFrame.scrollTop = original ? (galleryFrame.scrollHeight - galleryFrame.clientHeight) / 2 : 0;
       syncPanHint();
+    }
+
+    function setGalleryView(immersive, animate = false) {
+      endGesture();
+      const detailFocused = galleryDetail === document.activeElement;
+      gallery.dataset.view = immersive ? "original" : "preview";
+      setOriginalSize(false);
+      if (!immersive && detailFocused) galleryZoom.focus({preventScroll:true});
+      if (animate) {
+        galleryViewMotion?.cancel();
+        galleryViewMotion = galleryInner.animate?.([{opacity:.48},{opacity:1}],{
+          duration:280,easing:"cubic-bezier(.2,.69,.25,1)"
+        });
+      }
+    }
+
+    function galleryPoint(event) {
+      const rotated = gallery.dataset.view === "original" && portraitGallery.matches;
+      return rotated ? [event.clientY, -event.clientX] : [event.clientX, event.clientY];
     }
 
     function updateResolution() {
@@ -5563,6 +5700,7 @@ async function rivaSavePng(canvas, filename) {
       galleryTitle.textContent = title;
       galleryFooter.hidden = images.length < 2;
       galleryIndex = -1;
+      gallery.dataset.view = "preview";
       showGalleryImage(index);
       trigger.focus({preventScroll:true});
       readingPosition = {
@@ -5624,8 +5762,19 @@ async function rivaSavePng(canvas, filename) {
     });
 
     galleryImage.addEventListener("load", updateResolution);
-    window.addEventListener("resize", syncPanHint, {passive:true});
-    galleryZoom.addEventListener("click", () => setOriginalSize(gallery.dataset.scale !== "original"));
+    window.addEventListener("resize", () => {
+      if (!gallery.open) return;
+      endGesture();
+      syncPanHint();
+    }, {passive:true});
+    phoneGallery.addEventListener("change", () => {
+      if (gallery.open) setGalleryView(false);
+    });
+    galleryZoom.addEventListener("click", () => {
+      if (phoneGallery.matches) setGalleryView(gallery.dataset.view !== "original", true);
+      else setOriginalSize(gallery.dataset.scale !== "original");
+    });
+    galleryDetail.addEventListener("click", () => setOriginalSize(gallery.dataset.scale !== "original"));
     gallery.querySelector(".scene-gallery-close").addEventListener("click", () => gallery.close());
     gallery.querySelector(".scene-gallery-prev").addEventListener("click", () => stepGallery(-1));
     gallery.querySelector(".scene-gallery-next").addEventListener("click", () => stepGallery(1));
@@ -5657,6 +5806,7 @@ async function rivaSavePng(canvas, filename) {
     gallery.addEventListener("close", () => {
       if (gallery.open) return;
       galleryMotion?.cancel();
+      galleryViewMotion?.cancel();
       endGesture();
       backdropPress = false;
       let returnTarget = galleryOpener;
@@ -5686,22 +5836,26 @@ async function rivaSavePng(canvas, filename) {
         endGesture();
         return;
       }
-      const {pointerId:id,clientX:x,clientY:y} = event;
+      const id = event.pointerId;
+      const [x,y] = galleryPoint(event);
       if (gallery.dataset.scale === "original") {
-        if (!galleryFrame.hasAttribute("data-pannable") || event.pointerType !== "mouse" ||
-            event.button !== 0 || event.target !== galleryImage) return;
+        const directDrag = event.pointerType === "mouse" || gallery.dataset.view === "original";
+        if (!directDrag || !galleryFrame.hasAttribute("data-pannable") || event.button !== 0 ||
+            event.target !== galleryImage) return;
         panGesture = {id,x,y,left:galleryFrame.scrollLeft,top:galleryFrame.scrollTop};
         galleryFrame.setPointerCapture(id);
         galleryFrame.classList.add("is-panning");
         event.preventDefault();
       } else if (event.pointerType === "touch") {
         galleryGesture = {id,x,y};
+        if (gallery.dataset.view === "original") galleryFrame.setPointerCapture(id);
       }
     });
     galleryFrame.addEventListener("pointermove", event => {
       if (panGesture?.id !== event.pointerId) return;
-      galleryFrame.scrollLeft = panGesture.left + panGesture.x - event.clientX;
-      galleryFrame.scrollTop = panGesture.top + panGesture.y - event.clientY;
+      const [x,y] = galleryPoint(event);
+      galleryFrame.scrollLeft = panGesture.left + panGesture.x - x;
+      galleryFrame.scrollTop = panGesture.top + panGesture.y - y;
     });
     galleryFrame.addEventListener("pointercancel", endGesture);
     galleryFrame.addEventListener("lostpointercapture", endGesture);
@@ -5709,8 +5863,9 @@ async function rivaSavePng(canvas, filename) {
       const gesture = galleryGesture;
       endGesture();
       if (gesture?.id !== event.pointerId) return;
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
+      const [x,y] = galleryPoint(event);
+      const dx = x - gesture.x;
+      const dy = y - gesture.y;
       const threshold = Math.max(39, Math.min(68, galleryFrame.clientWidth * .13));
       if (Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy) * 1.35) {
         stepGallery(dx < 0 ? 1 : -1);
@@ -6602,6 +6757,148 @@ async function rivaSavePng(canvas, filename) {
   const slipStatus = slip.querySelector(".route-slip__status");
   let chosenCover = null;
 
+  const routeSelects = new Map();
+  const routeMenu = document.createElement("div");
+  routeMenu.id = "coast-select-list";
+  routeMenu.className = "coast-select-menu";
+  routeMenu.setAttribute("role", "listbox");
+  routeMenu.hidden = true;
+  document.body.append(routeMenu);
+  let openSelect;
+
+  function syncRouteSelect(select) {
+    const {trigger, label} = routeSelects.get(select);
+    const value = select.selectedOptions[0]?.textContent;
+    trigger.textContent = value || "请选择";
+    trigger.setAttribute("aria-label", label + "，" + trigger.textContent);
+    trigger.disabled = select.disabled || !select.options.length;
+  }
+
+  function closeRouteMenu(restoreFocus = false) {
+    if (!openSelect) return;
+    const {trigger} = openSelect;
+    openSelect = null;
+    trigger.setAttribute("aria-expanded", "false");
+    routeMenu.hidden = true;
+    if (restoreFocus && trigger.getClientRects().length) trigger.focus({preventScroll:true});
+  }
+
+  function openRouteMenu(field) {
+    const {select, trigger, label} = field;
+    if (openSelect === field) {
+      closeRouteMenu(true);
+      return;
+    }
+    closeRouteMenu();
+    routeMenu.setAttribute("aria-label", label);
+    const options = [...select.options].filter(option => !option.disabled).map(option => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.textContent = option.textContent;
+      item.dataset.value = option.value;
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(option.selected));
+      return item;
+    });
+    if (!options.length) return;
+    routeMenu.replaceChildren(...options);
+    openSelect = field;
+    trigger.setAttribute("aria-expanded", "true");
+    routeMenu.hidden = false;
+    placeRouteMenu();
+    if (!openSelect) return;
+    const origin = window.scrollY;
+    (options.find(option => option.getAttribute("aria-selected") === "true") || options[0]).focus({preventScroll:true});
+    // Keep the anchor in place if focusing a choice starts a smooth scroll.
+    window.scrollTo({top:origin,behavior:"instant"});
+  }
+
+  function placeRouteMenu() {
+    if (!openSelect) return;
+    const {select,trigger} = openSelect;
+    const rect = trigger.getBoundingClientRect();
+    const dockBottom = document.querySelector(".site-nav").getBoundingClientRect().bottom;
+    const ceiling = Math.max(8, dockBottom + 4);
+    const bottom = window.innerHeight - 10;
+    if (!rect.width || rect.bottom <= ceiling || rect.top >= bottom) {
+      closeRouteMenu();
+      return;
+    }
+    const width = Math.max(rect.width, select === slipSelect ? 128 : 116);
+    routeMenu.style.setProperty("--menu-width", width + "px");
+    routeMenu.style.setProperty("--menu-left", (rect.right - width) + "px");
+    const height = routeMenu.offsetHeight;
+    const above = rect.top - ceiling;
+    const below = bottom - rect.bottom;
+    const upward = below < height + 6 && above > below;
+    const top = upward ? rect.top - height - 6 : rect.bottom + 6;
+    routeMenu.style.setProperty("--menu-top", Math.max(ceiling, Math.min(bottom - height, top)) + "px");
+    routeMenu.style.setProperty("--menu-origin", upward ? "bottom" : "top");
+    routeMenu.style.setProperty("--menu-motion", upward ? "4px" : "-4px");
+  }
+
+  let menuFrame = 0;
+  function trackRouteMenu() {
+    if (!openSelect || menuFrame) return;
+    menuFrame = requestAnimationFrame(() => {
+      menuFrame = 0;
+      placeRouteMenu();
+    });
+  }
+
+  function styleRouteSelect(select) {
+    const label = select.getAttribute("aria-label");
+    const shell = document.createElement("span");
+    const trigger = document.createElement("button");
+    shell.className = "coast-select";
+    trigger.className = "coast-select__trigger";
+    trigger.type = "button";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", routeMenu.id);
+    select.after(shell);
+    shell.append(select, trigger);
+    select.hidden = true;
+    const field = {select, trigger, label};
+    routeSelects.set(select, field);
+    syncRouteSelect(select);
+    trigger.addEventListener("click", () => openRouteMenu(field));
+    trigger.addEventListener("keydown", event => {
+      if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+      event.preventDefault();
+      openRouteMenu(field);
+    });
+  }
+
+  [...route.querySelectorAll("select")].forEach(styleRouteSelect);
+  routeMenu.addEventListener("click", event => {
+    const item = event.target.closest('[role="option"]');
+    if (!openSelect || !item) return;
+    const {select} = openSelect;
+    closeRouteMenu(true);
+    if (select.value === item.dataset.value) return;
+    select.value = item.dataset.value;
+    select.dispatchEvent(new Event("change", {bubbles:true}));
+  });
+  routeMenu.addEventListener("keydown", event => {
+    if (event.key === "Escape" || event.key === "Tab") {
+      if (event.key === "Escape") event.preventDefault();
+      closeRouteMenu(true);
+      return;
+    }
+    const options = [...routeMenu.querySelectorAll("button")];
+    const index = options.indexOf(document.activeElement);
+    const positions = {ArrowDown:index + 1, ArrowUp:index - 1, Home:0, End:options.length - 1};
+    if (!Object.hasOwn(positions,event.key)) return;
+    event.preventDefault();
+    options[(positions[event.key] + options.length) % options.length].focus({preventScroll:true});
+  });
+  document.addEventListener("pointerdown", event => {
+    if (openSelect && !routeMenu.contains(event.target) && !openSelect.trigger.contains(event.target)) closeRouteMenu();
+  }, {passive:true});
+  window.addEventListener("scroll", trackRouteMenu, {passive:true});
+  window.addEventListener("resize", trackRouteMenu, {passive:true});
+
   function coverIndex() {
     return favorites.includes(chosenCover) ? chosenCover : favorites[0];
   }
@@ -6617,9 +6914,11 @@ async function rivaSavePng(canvas, filename) {
       slipPhoto.animate?.([{opacity:.65},{opacity:1}],{duration:380,easing:"cubic-bezier(.2,.69,.25,1)"});
     }
     slipSelect.value = String(index);
+    syncRouteSelect(slipSelect);
   }
 
   function renderSlip(minutes) {
+    if (openSelect?.select === slipSelect) closeRouteMenu();
     const hasRoute = favorites.length > 0;
     slipPreview.hidden = !hasRoute;
     slipSave.hidden = !hasRoute;
@@ -6769,6 +7068,7 @@ async function rivaSavePng(canvas, filename) {
       radios.forEach(input => {input.checked = input.value === selected;});
       plans.forEach(plan => {plan.hidden = plan.dataset.walkMinutes !== selected;});
       duration.value = selected;
+      syncRouteSelect(duration);
     });
     const minutes = favorites.reduce((sum, index) => sum + Number(durations[index]), 0);
     overview.textContent = minutes + " 分钟";
@@ -6776,6 +7076,7 @@ async function rivaSavePng(canvas, filename) {
   }
 
   function renderFavorites(animate = false) {
+    closeRouteMenu();
     const oldTops = new Map();
     if (animate) {
       for (const {row} of stops) {
