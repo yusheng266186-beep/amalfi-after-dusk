@@ -362,7 +362,7 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
   display:grid;
   position:relative;
   grid-template:1fr/1fr;
-  transition:--postcard-turn .78s cubic-bezier(.35,.07,.18,1);
+  transition:--postcard-turn .78s var(--ease-turn);
 }
 #postcard .pc-fold[data-side="back"]{--postcard-turn:1}
 #postcard .pc-face{
@@ -1282,7 +1282,6 @@ main section[id],#light-scenes{scroll-margin-top:calc(var(--nav-float) + var(--n
 #collection .archive-fraction{font-variant-numeric:tabular-nums}
 #collection .archive-marks i{transition:background var(--motion-panel) var(--ease),transform var(--motion-panel) var(--ease)}
 #collection .archive-entry.is-saved{background:#f6d0a609}
-#postcard .pc-fold{transition:transform .78s var(--ease-turn)}
 #postcard .pc-image,#postcard .pc-stamp-image{transition:opacity var(--motion-panel) var(--ease)}
 #postcard .pc-option-label,#postcard .pc-actions button,#collection :is(.archive-visit,.archive-favorite),
 .hero .pill,.play-disc,.sound{
