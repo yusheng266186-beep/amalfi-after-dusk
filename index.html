@@ -310,6 +310,12 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
   position:relative;overflow:clip;border-radius:var(--radius-lg);
   padding-block:clamp(9px,1.35vw,19px) clamp(16px,2.3vw,33px);
 }
+#postcard .pc-deck[tabindex]{
+  /* The rotated reading view turns a vertical card swipe into a horizontal screen gesture. */
+  touch-action:pinch-zoom;cursor:grab;
+  -webkit-user-select:none;user-select:none;
+}
+#postcard .pc-deck[data-dragging],#postcard .pc-deck[data-dragging] .photo-trigger{cursor:grabbing}
 #postcard .pc-deck:is([data-dragging],[data-sliding]){
   mask-image:linear-gradient(180deg,transparent,#000 var(--pc-feather),
     #000 calc(100% - var(--pc-feather)),transparent);
@@ -6768,7 +6774,7 @@ Scene: A quiet departure still life on a small table near an Amalfi guesthouse w
             <div class="pc-fold" id="pc-card" data-side="front">
               <figure class="pc-face pc-front">
                 <div class="pc-picture">
-                  <img id="postcard-cover-photo" class="pc-image requires-js" width="1672" height="941" alt="暮色里，波西塔诺的灯火映在地中海上。">
+                  <img id="postcard-cover-photo" class="pc-image requires-js" width="1672" height="941" alt="暮色里，波西塔诺的灯火映在地中海上。" draggable="false">
                   <button class="photo-trigger requires-js" type="button" data-photo-open="postcard-cover-photo" data-photo-title="明信片里的海岸" aria-label="看原图 · 明信片里的海岸" aria-haspopup="dialog" aria-controls="scene-gallery" hidden><span class="photo-trigger__glyph" aria-hidden="true"><span class="scene-enlarge-icon"></span></span></button>
                   <noscript><span lang="it">Costiera Amalfitana</span></noscript>
                 </div>
@@ -6789,7 +6795,7 @@ Scene: A quiet departure still life on a small table near an Amalfi guesthouse w
                   <div class="pc-mailhead">
                     <div class="pc-postmark" aria-hidden="true"><span>RIVA</span><span>ITALIA</span></div>
                     <div class="pc-stamp">
-                      <span class="pc-stamp__photo"><img class="pc-stamp-image" alt="" width="64" height="50">
+                      <span class="pc-stamp__photo"><img class="pc-stamp-image" alt="" width="64" height="50" draggable="false">
                         <button class="photo-trigger requires-js photo-trigger--stamp" type="button" data-photo-open="postcard-cover-photo" data-photo-title="邮票里的海岸" aria-label="看原图 · 邮票里的海岸" aria-haspopup="dialog" aria-controls="scene-gallery" hidden><span class="photo-trigger__glyph" aria-hidden="true"><span class="scene-enlarge-icon"></span></span></button>
                       </span>
                       <span lang="it" aria-hidden="true">Italia</span>
@@ -6807,7 +6813,7 @@ Scene: A quiet departure still life on a small table near an Amalfi guesthouse w
         </div>
       </div>
       <p class="pc-deck__guide requires-js" id="postcard-swipe">
-        <span class="pc-deck__grip"><i aria-hidden="true"></i>沿纸边上下滑动换片<span class="sr-only">，也可用上下方向键。</span></span>
+        <span class="pc-deck__grip"><i aria-hidden="true"></i>上下滑动换片<span class="sr-only">，也可用上下方向键。</span></span>
         <span class="pc-deck__count" aria-hidden="true"><b>02</b><span>/ 04</span></span>
       </p>
       <div class="pc-actions requires-js">
@@ -8632,6 +8638,7 @@ async function rivaSavePng(canvas, filename) {
   let leafMotion;
   let flightMotion;
   let drag;
+  let suppressPhotoUntil = 0;
   const stampedEditions = new Set();
 
   let editionIndex = Number(deck.dataset.edition);
@@ -8857,20 +8864,22 @@ async function rivaSavePng(canvas, filename) {
     event.preventDefault();
     slideEdition(next, Math.sign(next - editionIndex));
   });
-  grip.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, lastY:event.clientY,
+  function startDrag(event) {
+    if (!event.isPrimary || event.button !== 0 || drag?.active) return;
+    suppressPhotoUntil = 0;
+    drag = {id:event.pointerId, surface:event.currentTarget, x:event.clientX, y:event.clientY, lastY:event.clientY,
       height:stage.offsetHeight, at:performance.now(), speed:0, active:false};
-  });
-  grip.addEventListener("pointermove", event => {
-    if (drag?.id !== event.pointerId) return;
+  }
+
+  function moveDrag(event) {
+    if (drag?.id !== event.pointerId || !(event.buttons & 1)) return;
     const dy = event.clientY - drag.y;
     if (!drag.active) {
       if (Math.abs(dy) < 8 || Math.abs(dy) <= Math.abs(event.clientX - drag.x)) return;
       drag.startOffset = new DOMMatrixReadOnly(getComputedStyle(leaf).transform).m42;
       leafMotion?.cancel();
       drag.active = true;
-      grip.setPointerCapture(event.pointerId);
+      drag.surface.setPointerCapture(event.pointerId);
       deck.setAttribute("data-dragging", "");
     }
     const now = performance.now();
@@ -8881,13 +8890,14 @@ async function rivaSavePng(canvas, filename) {
     }
     setPreview(dy > 0 ? -1 : 1);
     setPull(drag.startOffset + dy * .83, drag.height);
-  });
+  }
 
   function finishDrag(event, released) {
     if (drag?.id !== event.pointerId) return;
     const gesture = drag;
     drag = null;
     if (!gesture.active) return;
+    suppressPhotoUntil = performance.now() + 500;
     const dy = event.clientY - gesture.y;
     const threshold = Math.max(33, Math.min(66, gesture.height * .19));
     const speed = performance.now() - gesture.at < 110 && Math.sign(dy) === Math.sign(gesture.speed)
@@ -8901,14 +8911,20 @@ async function rivaSavePng(canvas, filename) {
     returnToStack();
   }
 
-  grip.addEventListener("pointerup", event => finishDrag(event, true));
-  grip.addEventListener("pointercancel", event => finishDrag(event, false));
-  grip.addEventListener("lostpointercapture", event => {
-    if (event.target === grip) finishDrag(event, false);
+  deck.addEventListener("pointerdown", startDrag);
+  grip.addEventListener("pointerdown", startDrag);
+  window.addEventListener("pointermove", moveDrag);
+  window.addEventListener("pointerup", event => finishDrag(event, true));
+  window.addEventListener("pointercancel", event => finishDrag(event, false));
+  window.addEventListener("lostpointercapture", event => {
+    if (event.target === drag?.surface) finishDrag(event, false);
   });
-  grip.addEventListener("pointerleave", event => {
-    if (!drag?.active) finishDrag(event, false);
-  });
+  deck.addEventListener("click", event => {
+    if (event.detail === 0 || performance.now() >= suppressPhotoUntil) return;
+    suppressPhotoUntil = 0;
+    event.preventDefault();
+    event.stopPropagation();
+  }, {capture:true});
 
   deck.addEventListener("riva:postcard", event => {
     const {index, chosen} = event.detail;
