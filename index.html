@@ -344,7 +344,6 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
 #postcard .pc-swatch-dusk{background:#e3a080}
 #postcard .pc-stage{
   position:relative;
-  perspective:1350px;
   isolation:isolate;
 }
 #postcard .pc-stage::before{
@@ -357,15 +356,15 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
   background:#aa8879;
   box-shadow:0 18px 40px #090d20a1;
 }
+@property --postcard-turn{syntax:"<number>";inherits:true;initial-value:0}
 #postcard .pc-fold{
+  --postcard-turn:0;
   display:grid;
   position:relative;
   grid-template:1fr/1fr;
-  transform:rotate(-2deg);
-  transform-style:preserve-3d;
-  transition:transform .78s cubic-bezier(.35,.07,.18,1);
+  transition:--postcard-turn .78s cubic-bezier(.35,.07,.18,1);
 }
-#postcard .pc-fold[data-side="back"]{transform:rotate(1deg) rotateY(180deg)}
+#postcard .pc-fold[data-side="back"]{--postcard-turn:1}
 #postcard .pc-face{
   grid-area:1/1;
   min-width:0;
@@ -373,12 +372,17 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
   margin:0;
   color:#392e3d;
   background:#f2e7d6;
-  backface-visibility:hidden;
+  /* The faces share one angle and fade only as the paper becomes edge-on. */
+  --postcard-tilt:calc(-2deg + 3deg * var(--postcard-turn));
+  transform:rotate(var(--postcard-tilt)) perspective(1350px) rotateY(var(--postcard-angle));
   -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
   box-shadow:0 18px 46px #090c1c9c;
   border:1px solid #fce8caa6;
 }
 #postcard .pc-front{
+  --postcard-angle:calc(180deg * var(--postcard-turn));
+  opacity:clamp(0,calc((.5 - var(--postcard-turn)) * 50),1);
   position:relative;
   display:grid;
   grid-template-rows:auto 1fr;
@@ -426,13 +430,14 @@ main section[id]{scroll-margin-top:calc(var(--nav-height) - 1px)}
 }
 #postcard .pc-back{
   --pc-rule:#8f654738;
+  --postcard-angle:calc(180deg * (var(--postcard-turn) - 1));
+  opacity:clamp(0,calc((var(--postcard-turn) - .5) * 50),1);
   position:relative;
   display:grid;
   grid-template-columns:minmax(0,1.38fr) minmax(0,.88fr);
   gap:clamp(10px,2vw,28px);
   align-content:stretch;
   padding:clamp(15px,3.15vw,54px);
-  transform:rotateY(180deg);
   background:
     radial-gradient(ellipse at 91% 18%,#fff9ec82,transparent 52%),
     linear-gradient(124deg,#f6ead9,#ebd8bc);
@@ -2409,7 +2414,7 @@ body{
 .magazine-editorial > section + section > .wrap::before{
   content:"";position:absolute;inset:calc(-1 * var(--chapter-gap)) 0 auto;height:1px;
   border-radius:var(--radius-pill);pointer-events:none;
-  background:linear-gradient(90deg,#9b786378,#84978a42 69%,#87958c25);
+  background:linear-gradient(90deg,#9b786300,#9b78634a 14%,#84978a37 69%,#87958c00);
 }
 .magazine-editorial > #coast-stories{
   background:
@@ -2480,10 +2485,13 @@ body{
 @property --dock-face{syntax:"<color>";inherits:true;initial-value:#182539db}
 @property --dock-glaze{syntax:"<color>";inherits:true;initial-value:#d6a98717}
 .site-nav{
+  --dock-color-time:var(--motion-panel);
   transition:max-width var(--motion-scene) var(--ease),box-shadow var(--motion-panel) var(--ease),
-    border-color var(--motion-panel) var(--ease),--dock-face var(--motion-panel) var(--ease),
-    --dock-glaze var(--motion-panel) var(--ease),color var(--motion-touch) var(--ease);
+    border-color var(--motion-panel) var(--ease),--dock-face var(--dock-color-time) var(--ease),
+    --dock-glaze var(--dock-color-time) var(--ease),color var(--dock-color-time) var(--ease);
 }
+.site-nav[data-contrast-shift]{--dock-color-time:0s}
+.site-nav[data-contrast-shift] :is(.sound,.dock-landscape){transition-property:transform}
 .site-nav[data-tone="clay"]{
   --dock-limit:1090px;
   --dock-face:#f7e9e2f7;--dock-glaze:#f4d8cf85;--dock-rim:#ad7d6986;
@@ -3105,16 +3113,16 @@ body{
 <style data-theme="scrolling-atmosphere">
 .coast-atmosphere{
   display:none;position:fixed;z-index:0;inset:0;overflow:hidden;isolation:isolate;
-  pointer-events:none;user-select:none;
-}
-.atmosphere-ready{--surface-blur:6px}
-.atmosphere-ready .coast-atmosphere{display:block}
-.atmosphere-ready :is(.hero,main,.footer){position:relative;z-index:1}
-.coast-atmosphere::before{
-  content:"";position:absolute;inset:0;opacity:var(--dusk-depth,0);
-  background:radial-gradient(ellipse at 88% 77%,#58637d,transparent 68%),linear-gradient(155deg,#594d64,#27344c);
+  pointer-events:none;user-select:none;opacity:0;
   transition:opacity .27s var(--ease);
 }
+.atmosphere-ready{
+  --surface-blur:6px;
+  --daylight-entry:#f6ece29d;--daylight-middle:#f6eee2a0;--daylight-exit:#f3e9e090;
+  --atlas-entry:#e4eae4cc;
+}
+.atmosphere-ready .coast-atmosphere{display:block}
+.atmosphere-ready :is(.hero,main,.footer){position:relative;z-index:1}
 .atmosphere-scene{
   position:absolute;inset:-30px 0;opacity:0;
   background-image:var(--scene-veil),var(--atmosphere-art,none);
@@ -3142,10 +3150,11 @@ body{
 
 /* Let the scenery run continuously under the chapter tints. */
 .atmosphere-ready .daylight-folio{
-  background:linear-gradient(180deg,#f6ece29d,#f6eee2a0 57%,#f3e9e090);
+  background:linear-gradient(180deg,transparent,var(--daylight-entry) clamp(24px,6.5vw,74px),
+    var(--daylight-middle) 57%,var(--daylight-exit));
 }
 .atmosphere-ready .magazine-editorial > #coast-stories{
-  background:linear-gradient(180deg,#f0e5da0d,#f0d7ca32);
+  background:linear-gradient(180deg,transparent,#f0d7ca32);
 }
 .atmosphere-ready .magazine-editorial > #coast-details{
   background:linear-gradient(180deg,#f0d7ca32,#f2e5d630 39%,#f0d7ca32);
@@ -3162,21 +3171,31 @@ body{
 .atmosphere-ready .magazine-editorial > #planner{
   background:linear-gradient(180deg,#d8ece548,#ebe2f064 64%,#dcebe689);
 }
-.atmosphere-ready .evening-folio{background:transparent}
+/* The atlas entry matches the planner tint over the end of the daylight wash. */
+.atmosphere-ready .evening-folio{
+  --atlas-to-dusk:#ded9e3cf;--dusk-to-archive:#514759a3;
+  --archive-to-night:#384257aa;--night-to-postcard:#263247a0;
+  margin-inline:0;border:0;border-radius:0;box-shadow:none;background:transparent;
+}
+.atmosphere-ready .evening-folio > section > .wrap{width:var(--wrap)}
+.atmosphere-ready .evening-folio > section + section > .wrap::before{content:none}
 .atmosphere-ready .evening-folio > #atlas{
-  background:linear-gradient(180deg,#dcebe6cd,#e3ece1b0 32%,#dce9e3b0 70%,#ded9e3cf);
+  background:linear-gradient(180deg,var(--atlas-entry),#e3ece1b0 36%,#dce9e3b0 70%,var(--atlas-to-dusk));
 }
 .atmosphere-ready .evening-folio > .coast-interlude{
-  background:linear-gradient(180deg,#ded9e3cf,#a399b697 42%,#514759a3);
+  padding-inline:var(--phone-gutter,calc(var(--frame-gap) + clamp(9px,1.15vw,18px)));
+  padding-block-end:clamp(12px,2vw,26px);
+  background:linear-gradient(180deg,var(--atlas-to-dusk),#a399b697 42%,var(--dusk-to-archive));
 }
 .atmosphere-ready .evening-folio > #collection{
-  background:linear-gradient(180deg,#514759a3,#384257aa);
+  background:linear-gradient(180deg,var(--dusk-to-archive),var(--archive-to-night));
 }
 .atmosphere-ready .evening-folio > #lights-after-dusk{
-  background:linear-gradient(180deg,#384257aa,#263247a0);
+  background:linear-gradient(180deg,var(--archive-to-night),var(--night-to-postcard));
 }
 .atmosphere-ready .evening-folio > #postcard{
-  background:linear-gradient(98deg,#2729413d,transparent 84%),linear-gradient(180deg,#263247a0,#28263fa8);
+  background:linear-gradient(180deg,var(--night-to-postcard),#302e44a6 64%,
+    #28263fa8 calc(100% - clamp(18px,4.3vw,46px)),transparent);
 }
 
 /* Keep supporting text legible where it meets the photograph directly. */
@@ -3226,16 +3245,24 @@ body{
   border-color:#f6e1cf5e;
 }
 .atmosphere-ready .footer{
-  background:linear-gradient(110deg,#f4e9e2d1,#eae4eed1);
-  margin-block:var(--frame-gap);
+  background:linear-gradient(110deg,#273349de,#222b41c9);
+  border:1px solid #efdbcb38;color:#e7e0e3;
 }
+.atmosphere-ready .footer :is(.footer-title,.footer-imprint,.footer-place){color:#e7e0e3}
+.atmosphere-ready .footer .footer-signature{color:#f4dbc3}
+.atmosphere-ready .footer a:hover{color:#fff0da}
+.atmosphere-ready .footer :focus-visible{outline-color:#ffe1b7}
 
 @media(max-width:680px){
   .atmosphere-scene[data-atmosphere-layer="morning"]{--scene-position:61% 52%}
   .atmosphere-scene[data-atmosphere-layer="stone"]{--scene-position:62% 48%}
   .atmosphere-scene[data-atmosphere-layer="water"]{--scene-position:57% 54%}
   .atmosphere-scene[data-atmosphere-layer="evening"]{--scene-position:63% 54%}
-  .atmosphere-ready{--surface-blur:3px}
+  .atmosphere-ready{
+    --surface-blur:3px;
+    --daylight-entry:#f6ece2aa;--daylight-middle:#f6eee2a7;--daylight-exit:#f3e9e09e;
+    --atlas-entry:#e4eae4d2;
+  }
 }
 </style>
 <style data-theme="phone-layout">
@@ -3322,9 +3349,6 @@ body{
   }
   .daylight-folio .section-caption::before,.evening-folio :is(.section-caption,.coast-atlas-eyebrow)::before{
     width:17px;flex-basis:17px;
-  }
-  .atmosphere-ready .daylight-folio{
-    background:linear-gradient(180deg,#f6ece2aa,#f6eee2a7 57%,#f3e9e09e);
   }
   .site-nav{width:calc(100% - 2 * max(var(--frame-gap),calc(var(--safe-inline) + 6px)));max-width:none}
   .site-nav .nav .nav-journey{display:inline-flex}
@@ -4982,19 +5006,8 @@ Scene: A quiet departure still life on a small table near an Amalfi guesthouse w
 
 -->
 <style data-theme="boat-view">
-/* Carry the water photograph through the entry to the map on touch layouts. */
+/* Give the map and its notes one glass surface when they share a narrow column. */
 @media(max-width:860px),(max-height:500px) and (orientation:landscape) and (any-pointer:coarse){
-  .atmosphere-ready .evening-folio{
-    margin-inline:0;border:0;border-radius:0 0 var(--radius-xl) var(--radius-xl);box-shadow:none;
-  }
-  .atmosphere-ready .evening-folio > section > .wrap{width:var(--wrap)}
-  .atmosphere-ready .evening-folio > .coast-interlude{
-    padding-inline:var(--phone-gutter,calc(var(--frame-gap) + clamp(9px,1.15vw,18px)));
-  }
-  /* The atlas starts with the composited tint at the bottom of the planner. */
-  .atmosphere-ready .evening-folio > #atlas{
-    background:linear-gradient(180deg,#e4eae4d2,#e3ece1b0 36%,#dce9e3b0 70%,#ded9e3cf);
-  }
   .atmosphere-ready #atlas :is(.coast-atlas-figure,.atlas-notes,.ascent-profile,.ascent-note){
     -webkit-backdrop-filter:none;backdrop-filter:none;
   }
@@ -6899,10 +6912,12 @@ async function rivaSavePng(canvas, filename) {
   const paperChapters = new Set(["coast-stories", "coast-details", "coast-table", "ceramics", "waterfront-walks", "offshore", "planner"]);
   const archiveInDirectory = matchMedia("(max-width:395px)");
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const lightDockTones = new Set(["paper", "clay", "mist"]);
   const browserColors = {
     cover:"#1e2a40",paper:"#f2e8dc",clay:"#f3e1d9",mist:"#e4ede7",dusk:"#544d65",evening:"#273247"
   };
   let scheduledNav = false;
+  let dockContrastFrame = 0;
   let activeLink;
 
   const atmosphere = document.querySelector(".coast-atmosphere");
@@ -6912,10 +6927,8 @@ async function rivaSavePng(canvas, filename) {
     return [layer.dataset.atmosphereLayer, layer];
   }));
   const atmosphereChapters = [...document.querySelectorAll("[data-atmosphere-chapter]")].map(chapter => ({
-    chapter, layer:atmosphereLayers.get(chapter.dataset.atmosphereChapter),
-    dusk:chapter.dataset.atmosphereChapter === "evening"
+    chapter, layer:atmosphereLayers.get(chapter.dataset.atmosphereChapter)
   }));
-  let lastDuskDepth;
 
   function renderAtmosphere(readingLine, viewportHeight) {
     const feather = Math.min(430, Math.max(138, viewportHeight * .35));
@@ -6925,19 +6938,20 @@ async function rivaSavePng(canvas, filename) {
       return progress * progress * (3 - 2 * progress);
     });
 
-    atmosphereChapters.forEach(({layer, dusk}, index) => {
-      const strength = Math.max(0, entries[index] - (entries[index + 1] || 0));
-      const opacity = (strength * (dusk ? .96 : .94)).toFixed(3);
+    // Fade in each scene over an opaque photograph, then tint the stack as a whole.
+    // This keeps the page backing from showing through between photographs mid-fade.
+    const coverage = (entries[0] * (.94 + .06 * entries.at(-1))).toFixed(3);
+    if (atmosphere.style.opacity !== coverage) atmosphere.style.opacity = coverage;
+    atmosphereChapters.forEach(({layer}, index) => {
+      const opacity = (index === 0 ? 1 : entries[index]).toFixed(3);
       if (layer.style.opacity !== opacity) layer.style.opacity = opacity;
-      if (strength > 0) {
+      if (entries[index] > 0 && (entries[index + 1] ?? 0) < 1) {
         const distance = Math.max(0, readingLine - edges[index]);
         const drift = Math.min(24, distance / (viewportHeight * 2.2) * 24);
-        layer.style.setProperty("--atmosphere-drift", (-drift).toFixed(1) + "px");
-      }
-      if (dusk) {
-        const depth = entries[index].toFixed(3);
-        if (lastDuskDepth !== depth) atmosphere.style.setProperty("--dusk-depth", depth);
-        lastDuskDepth = depth;
+        const offset = (-drift).toFixed(1) + "px";
+        if (layer.style.getPropertyValue("--atmosphere-drift") !== offset) {
+          layer.style.setProperty("--atmosphere-drift", offset);
+        }
       }
     });
   }
@@ -6959,8 +6973,15 @@ async function rivaSavePng(canvas, filename) {
     renderAtmosphere(Math.max(dockBottom + 24, viewportHeight * .40), viewportHeight);
     dock.style.setProperty("--reading", articleHeight > 0 ? Math.min(1, readTop / articleHeight) : 0);
     if (dock.dataset.tone !== tone) {
+      const changesContrast = lightDockTones.has(tone) !== lightDockTones.has(dock.dataset.tone);
+      cancelAnimationFrame(dockContrastFrame);
+      dock.toggleAttribute("data-contrast-shift", changesContrast);
       dock.dataset.tone = tone;
       themeColor.content = browserColors[tone];
+      // Swap the face and its ink in the same paint at a light/dark boundary.
+      if (changesContrast) {
+        dockContrastFrame = requestAnimationFrame(() => dock.removeAttribute("data-contrast-shift"));
+      }
     }
     if (selected === activeLink) return;
     activeLink = selected;
